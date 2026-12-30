@@ -1,3 +1,3 @@
 ``` bash
-croot ; git clone https://github.com/thepriyanshujangid/vendor_pos-patches vendor/pos-patches
+croot ; git clone https://github.com/BlueHeart01/vendor_pos-patches vendor/pos-patches
 ```
