@@ -1,7 +1,7 @@
-From 3a97808e0f3548b5219ef9995852e89a0e94294a Mon Sep 17 00:00:00 2001
-From: someone5678 <nemui3353@gmail.com>
-Date: Wed, 31 May 2023 22:59:13 +0900
-Subject: [PATCH 3/4] Settings: Hide ADB and developer setting enable status
+From e2c1b7586426761a036c3257e353ef4d890eceef Mon Sep 17 00:00:00 2001
+From: thepriyanshujangid <priyanshuajangid@yahoo.com>
+Date: Fri, 2 Oct 2026 17:19:42 +0000
+Subject: [PATCH 3/6] Settings: Hide ADB and developer setting enable status
  [2/2]
 
 * Code is adapted from cutout force full screen
@@ -13,6 +13,7 @@ Co-authored-by: jhenrique09 <jhsv09@gmail.com>
 Co-authored-by: jhonboy121 <alfredmathew05@gmail.com>
 Co-authored-by: cjh1249131356 <cjh1249131356@gmail.com>
 Co-authored-by: Adithya R <gh0strider.2k18.reborn@gmail.com>
+Change-Id: I4b6cebe9fb76fe4e22e66aa52e6b3a1bcd402ad1
 Signed-off-by: someone5678 <nemui3353@gmail.com>
 ---
  res/layout/hide_developer_status_layout.xml   |  25 ++
@@ -32,7 +33,7 @@ Signed-off-by: someone5678 <nemui3353@gmail.com>
 
 diff --git a/res/layout/hide_developer_status_layout.xml b/res/layout/hide_developer_status_layout.xml
 new file mode 100644
-index 00000000000..7cfedf5c1b8
+index 0000000000000000000000000000000000000000..7cfedf5c1b8b4c367492a7eae4e77602af876f49
 --- /dev/null
 +++ b/res/layout/hide_developer_status_layout.xml
 @@ -0,0 +1,25 @@
@@ -63,7 +64,7 @@ index 00000000000..7cfedf5c1b8
 +</FrameLayout>
 diff --git a/res/layout/hide_developer_status_list_item.xml b/res/layout/hide_developer_status_list_item.xml
 new file mode 100644
-index 00000000000..d048f12a1b6
+index 0000000000000000000000000000000000000000..d048f12a1b6b931c9335af515e2209702c00c0b5
 --- /dev/null
 +++ b/res/layout/hide_developer_status_list_item.xml
 @@ -0,0 +1,76 @@
@@ -145,7 +146,7 @@ index 00000000000..d048f12a1b6
 +</LinearLayout>
 diff --git a/res/menu/hide_developer_status_menu.xml b/res/menu/hide_developer_status_menu.xml
 new file mode 100644
-index 00000000000..d0b638028a9
+index 0000000000000000000000000000000000000000..d0b638028a9f29ab00f983b40a4ed4965483df96
 --- /dev/null
 +++ b/res/menu/hide_developer_status_menu.xml
 @@ -0,0 +1,36 @@
@@ -186,12 +187,12 @@ index 00000000000..d0b638028a9
 +        android:showAsAction="never" />
 +</menu>
 diff --git a/res/values/custom_arrays.xml b/res/values/custom_arrays.xml
-index 2a280a0b0c8..57d435884a5 100644
+index a77acc486b14fd3aa80ea7bea77ae8c487423857..9335c4eb0e9e80c435fc200f0f2a780453b84178 100644
 --- a/res/values/custom_arrays.xml
 +++ b/res/values/custom_arrays.xml
-@@ -84,6 +84,14 @@
-         <item>es-US</item>
-     </array>
+@@ -21,6 +21,14 @@
+         <item>3</item>
+     </string-array>
  
 +    <!-- Apps list to hide from Hide developer status setting -->
 +    <string-array name="hide_developer_status_hidden_apps" translatable="false">
@@ -200,15 +201,15 @@ index 2a280a0b0c8..57d435884a5 100644
 +        <item>com.android.systemui</item>
 +        <item>com.android.shell</item>
 +    </string-array>
-+
++    
      <!-- Apps list to hide from Hide developer status setting -->
      <string-array name="hide_applist_hidden_apps" translatable="false">
          <item>android</item>
 diff --git a/res/values/custom_strings.xml b/res/values/custom_strings.xml
-index fd2ed3be0ea..4ca3f8d3393 100644
+index 27a9c101cec19df4be454381511f7fdba729a061..6073420e6974a55d63f327198b7cf100c3a84a88 100644
 --- a/res/values/custom_strings.xml
 +++ b/res/values/custom_strings.xml
-@@ -411,6 +411,12 @@
+@@ -519,4 +519,10 @@
      <string name="hide_screen_capture_status_title">Hide screen capture status</string>
      <string name="hide_screen_capture_status_summary">Hide screen capture and screen record status from all applications. Can be convenient in some cases but may lead to privacy leaks. Need to restart applications for the change to take effect.</string>
  
@@ -218,30 +219,26 @@ index fd2ed3be0ea..4ca3f8d3393 100644
 +    <string name="hide_developer_status_title">Hide developer status</string>
 +    <string name="hide_developer_status_summary">Hide developer status from apps</string>
 +
-     <!-- Expressive QR -->
-     <string name="wifi_qr_code_animation_control">pause the animation</string>
- 
+ </resources>
 diff --git a/res/xml/more_security_privacy_settings.xml b/res/xml/more_security_privacy_settings.xml
-index 1da85f060a3..16f52c6ae8f 100644
+index 27eeb08b084f4d6c58071f585b7cd8964d46cbbf..324ea0c52bd3210eac91d41d1451943eebaa2c2f 100644
 --- a/res/xml/more_security_privacy_settings.xml
 +++ b/res/xml/more_security_privacy_settings.xml
-@@ -256,6 +256,13 @@
-         android:summary="@string/hide_screen_capture_status_summary"
-         android:defaultValue="false"/>
+@@ -266,4 +266,11 @@
+             android:summary="@string/hide_screen_capture_status_summary"
+             android:defaultValue="false"/>
  
-+    <Preference
-+        android:key="hide_developer_status_settings"
-+        android:title="@string/hide_developer_status_title"
-+        android:summary="@string/hide_developer_status_summary"
-+        android:fragment="com.android.settings.security.HideDeveloperStatusSettings"
-+        settings:controller="com.android.settings.security.HideDeveloperStatusPreferenceController" />
++        <Preference
++            android:key="hide_developer_status_settings"
++            android:title="@string/hide_developer_status_title"
++            android:summary="@string/hide_developer_status_summary"
++            android:fragment="com.android.settings.security.HideDeveloperStatusSettings"
++            settings:controller="com.android.settings.security.HideDeveloperStatusPreferenceController" />
 +
-     <Preference
-         android:order="310"
-         android:key="binary_transparency_settings"
+ </PreferenceScreen>
 diff --git a/src/com/android/settings/security/HideDeveloperStatusPreferenceController.java b/src/com/android/settings/security/HideDeveloperStatusPreferenceController.java
 new file mode 100644
-index 00000000000..0d053bc1874
+index 0000000000000000000000000000000000000000..0d053bc18748228a602e348fd1654736dd8bf870
 --- /dev/null
 +++ b/src/com/android/settings/security/HideDeveloperStatusPreferenceController.java
 @@ -0,0 +1,51 @@
@@ -298,7 +295,7 @@ index 00000000000..0d053bc1874
 +}
 diff --git a/src/com/android/settings/security/HideDeveloperStatusSettings.kt b/src/com/android/settings/security/HideDeveloperStatusSettings.kt
 new file mode 100644
-index 00000000000..02ba2db412f
+index 0000000000000000000000000000000000000000..02ba2db412f8f9e41d2f97b540336c7132d850ea
 --- /dev/null
 +++ b/src/com/android/settings/security/HideDeveloperStatusSettings.kt
 @@ -0,0 +1,318 @@
@@ -620,3 +617,6 @@ index 00000000000..02ba2db412f
 +        }
 +    }
 +}
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
-From 562b8136da8feb0cd8f6ccbef48387743c1c211b Mon Sep 17 00:00:00 2001
+From b183619e32c257bdf28905bb3a7c6b65081d2a0c Mon Sep 17 00:00:00 2001
 From: Harshit Rai <heyharshitrai@gmail.com>
 Date: Sun, 18 Oct 2026 17:25:58 +0000
-Subject: [PATCH 5/5] Settings: Add App Lock settings
+Subject: [PATCH 5/6] Settings: Add App Lock settings
 
 Expose Android 17 native App Lock through a settings page that lists supported apps and uses the platform AppLockActivity for authenticated state changes.
 
@@ -19,7 +19,7 @@ Change-Id: Icae78f32e954d1e0b912764e582a3f98c71226f8
  create mode 100644 src/com/android/settings/security/applock/AppLockSettings.kt
 
 diff --git a/AndroidManifest.xml b/AndroidManifest.xml
-index 23e503b18fa..8b117251eea 100644
+index b6097aa16edf007883c8446a9b9884526e1102b1..bd1971ae0a2f4b1cf0c2ddc84cf3b50e66dff740 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
 @@ -17,6 +17,8 @@
@@ -32,21 +32,21 @@ index 23e503b18fa..8b117251eea 100644
      <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
      <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 diff --git a/res/values/custom_strings.xml b/res/values/custom_strings.xml
-index 4ca3f8d3393..3e796783d4e 100644
+index 6073420e6974a55d63f327198b7cf100c3a84a88..084144d85ed5131f80440420af3d2a518fda8559 100644
 --- a/res/values/custom_strings.xml
 +++ b/res/values/custom_strings.xml
-@@ -433,4 +433,9 @@
-     <string name="software_update_up_to_date_header">Your Pixel is up to date</string>
-     <string name="software_update_up_to_specific_date_summary">Updated to %1$s</string>
-     <string name="system_update_entry_title">System update</string>
-+
+@@ -525,4 +525,9 @@
+     <string name="hide_developer_status_title">Hide developer status</string>
+     <string name="hide_developer_status_summary">Hide developer status from apps</string>
+ 
 +    <!-- App lock -->
 +    <string name="app_lock_title">App lock</string>
 +    <string name="app_lock_summary">Require authentication to open selected apps</string>
 +    <string name="keywords_app_lock">app lock, lock apps, app protection</string>
++
  </resources>
 diff --git a/res/xml/more_security_privacy_settings.xml b/res/xml/more_security_privacy_settings.xml
-index 2cb8b577e99..4c1e2c299ab 100644
+index a46e597140cddddca5f705f5e3c84bef4cdce6ae..d1bc5a77bcc659a38ac38b6a7515ffd65eafe766 100644
 --- a/res/xml/more_security_privacy_settings.xml
 +++ b/res/xml/more_security_privacy_settings.xml
 @@ -138,6 +138,15 @@
@@ -66,7 +66,7 @@ index 2cb8b577e99..4c1e2c299ab 100644
          android:order="230"
          android:key="content_protection_preference"
 diff --git a/res/xml/security_dashboard_settings.xml b/res/xml/security_dashboard_settings.xml
-index 3bb7d69bf0d..6b7a482f631 100644
+index 3bb7d69bf0d4ea6f25567d254ae130c8cfbdb191..6b7a482f631b2ec15729286ea191afb8eada089a 100644
 --- a/res/xml/security_dashboard_settings.xml
 +++ b/res/xml/security_dashboard_settings.xml
 @@ -60,6 +60,14 @@
@@ -85,7 +85,7 @@ index 3bb7d69bf0d..6b7a482f631 100644
  
      <Preference
 diff --git a/src/com/android/settings/core/BaseAppListSettingsFragment.kt b/src/com/android/settings/core/BaseAppListSettingsFragment.kt
-index cfcaf4bc91e..73e57881772 100644
+index cfcaf4bc91e3d6ea5ba94f361b4fae980dc29363..73e578817722c9e78c5d2807e9cdc41749995dcd 100644
 --- a/src/com/android/settings/core/BaseAppListSettingsFragment.kt
 +++ b/src/com/android/settings/core/BaseAppListSettingsFragment.kt
 @@ -52,9 +52,9 @@ abstract class BaseAppListSettingsFragment : Fragment(R.layout.app_list_layout)
@@ -115,7 +115,7 @@ index cfcaf4bc91e..73e57881772 100644
              packageName = componentName.packageName,
 diff --git a/src/com/android/settings/security/applock/AppLockPreferenceController.java b/src/com/android/settings/security/applock/AppLockPreferenceController.java
 new file mode 100644
-index 00000000000..229a95f7674
+index 0000000000000000000000000000000000000000..229a95f76743f5ab1ff9c101504dfcc0c103e897
 --- /dev/null
 +++ b/src/com/android/settings/security/applock/AppLockPreferenceController.java
 @@ -0,0 +1,41 @@
@@ -162,7 +162,7 @@ index 00000000000..229a95f7674
 +}
 diff --git a/src/com/android/settings/security/applock/AppLockSettings.kt b/src/com/android/settings/security/applock/AppLockSettings.kt
 new file mode 100644
-index 00000000000..8e58feffb1b
+index 0000000000000000000000000000000000000000..8e58feffb1b2e245ad88e3ac855d8e8861feba99
 --- /dev/null
 +++ b/src/com/android/settings/security/applock/AppLockSettings.kt
 @@ -0,0 +1,110 @@
@@ -277,5 +277,5 @@ index 00000000000..8e58feffb1b
 +    }
 +}
 -- 
-2.53.0
+2.43.0
 

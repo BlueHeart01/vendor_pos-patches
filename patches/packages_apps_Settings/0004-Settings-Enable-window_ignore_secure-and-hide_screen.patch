@@ -1,7 +1,7 @@
-From dacaa4ab5c37a0112a68cb1dd527d57ac7e109ca Mon Sep 17 00:00:00 2001
-From: BlueHeart01 <sayankumbhakar123@gmail.com>
-Date: Mon, 6 Apr 2026 17:20:33 +0000
-Subject: [PATCH 4/4] Settings: Enable `window_ignore_secure` and
+From 5f73e6f64afafaa69a56c3b22033e1544aca62cc Mon Sep 17 00:00:00 2001
+From: thepriyanshujangid <priyanshuajangid@yahoo.com>
+Date: Fri, 2 Oct 2026 17:19:55 +0000
+Subject: [PATCH 4/6] Settings: Enable `window_ignore_secure` and
  `hide_screen_capture_status` by default
 
 Change-Id: I245a397ff84a6fbd3d111353e53833f9861595e6
@@ -10,10 +10,10 @@ Change-Id: I245a397ff84a6fbd3d111353e53833f9861595e6
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/res/xml/more_security_privacy_settings.xml b/res/xml/more_security_privacy_settings.xml
-index 16f52c6ae8f..2cb8b577e99 100644
+index 324ea0c52bd3210eac91d41d1451943eebaa2c2f..a46e597140cddddca5f705f5e3c84bef4cdce6ae 100644
 --- a/res/xml/more_security_privacy_settings.xml
 +++ b/res/xml/more_security_privacy_settings.xml
-@@ -242,7 +242,7 @@
+@@ -243,7 +243,7 @@
          android:key="window_ignore_secure"
          android:title="@string/ignore_window_secure_title"
          android:summary="@string/ignore_window_secure_summary"
@@ -21,13 +21,16 @@ index 16f52c6ae8f..2cb8b577e99 100644
 +        android:defaultValue="true"/>
  
      <Preference
-         android:key="hide_applist_setting"
-@@ -254,7 +254,7 @@
-         android:key="hide_screen_capture_status"
-         android:title="@string/hide_screen_capture_status_title"
-         android:summary="@string/hide_screen_capture_status_summary"
--        android:defaultValue="false"/>
-+        android:defaultValue="true"/>
+         android:order="310"
+@@ -264,7 +264,7 @@
+             android:key="hide_screen_capture_status"
+             android:title="@string/hide_screen_capture_status_title"
+             android:summary="@string/hide_screen_capture_status_summary"
+-            android:defaultValue="false"/>
++            android:defaultValue="true"/>
  
-     <Preference
-         android:key="hide_developer_status_settings"
+         <Preference
+             android:key="hide_developer_status_settings"
+-- 
+2.43.0
+

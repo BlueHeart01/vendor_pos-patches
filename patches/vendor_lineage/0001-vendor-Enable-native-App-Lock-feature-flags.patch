@@ -1,7 +1,7 @@
-From b660e5f37550d8e308804d90afe2fea4e5cc7665 Mon Sep 17 00:00:00 2001
+From 2dc93a3cbe61eadaa94a8817d6f12460510efd11 Mon Sep 17 00:00:00 2001
 From: Harshit Rai <heyharshitrai@gmail.com>
 Date: Sun, 18 Oct 2026 16:59:03 +0000
-Subject: [PATCH] vendor: Enable native App Lock feature flags
+Subject: [PATCH 1/2] vendor: Enable native App Lock feature flags
 
 Change-Id: I832ff706154c2b3b1e13cedca692f80698ac0b01
 ---
@@ -23,7 +23,7 @@ Change-Id: I832ff706154c2b3b1e13cedca692f80698ac0b01
 
 diff --git a/release/aconfig/cp2a/android.appwidget.flags/Android.bp b/release/aconfig/cp2a/android.appwidget.flags/Android.bp
 new file mode 100644
-index 00000000..0f584b10
+index 0000000000000000000000000000000000000000..0f584b10d7dcbd85cd502d26247016da8777b578
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.appwidget.flags/Android.bp
 @@ -0,0 +1,21 @@
@@ -50,7 +50,7 @@ index 00000000..0f584b10
 +}
 diff --git a/release/aconfig/cp2a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto b/release/aconfig/cp2a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto
 new file mode 100644
-index 00000000..4f0bca7b
+index 0000000000000000000000000000000000000000..4f0bca7b4935f349dac6b289f57745acf2bc28d1
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto
 @@ -0,0 +1,6 @@
@@ -62,7 +62,7 @@ index 00000000..4f0bca7b
 +}
 diff --git a/release/aconfig/cp2a/android.content.pm/Android.bp b/release/aconfig/cp2a/android.content.pm/Android.bp
 new file mode 100644
-index 00000000..fefd284c
+index 0000000000000000000000000000000000000000..fefd284c4316363bfca78da51b0c527d6faff431
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.content.pm/Android.bp
 @@ -0,0 +1,21 @@
@@ -89,7 +89,7 @@ index 00000000..fefd284c
 +}
 diff --git a/release/aconfig/cp2a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto b/release/aconfig/cp2a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto
 new file mode 100644
-index 00000000..c4155b54
+index 0000000000000000000000000000000000000000..c4155b54d68ee59fd9134f1b9d6924e71555c34b
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto
 @@ -0,0 +1,6 @@
@@ -101,7 +101,7 @@ index 00000000..c4155b54
 +}
 diff --git a/release/aconfig/cp2a/android.security/Android.bp b/release/aconfig/cp2a/android.security/Android.bp
 new file mode 100644
-index 00000000..79e9994f
+index 0000000000000000000000000000000000000000..79e9994fa37932a4934c3c92db03788d7ae09a1b
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.security/Android.bp
 @@ -0,0 +1,21 @@
@@ -128,7 +128,7 @@ index 00000000..79e9994f
 +}
 diff --git a/release/aconfig/cp2a/android.security/app_lock_apis_flag_values.textproto b/release/aconfig/cp2a/android.security/app_lock_apis_flag_values.textproto
 new file mode 100644
-index 00000000..1c00fbc4
+index 0000000000000000000000000000000000000000..1c00fbc4f23b7eb63cbcf31ebda42730f60995d8
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.security/app_lock_apis_flag_values.textproto
 @@ -0,0 +1,6 @@
@@ -140,7 +140,7 @@ index 00000000..1c00fbc4
 +}
 diff --git a/release/aconfig/cp2a/android.security/app_lock_core_flag_values.textproto b/release/aconfig/cp2a/android.security/app_lock_core_flag_values.textproto
 new file mode 100644
-index 00000000..925631c2
+index 0000000000000000000000000000000000000000..925631c2585c5a17fadd84421cb9b26b2e2913f7
 --- /dev/null
 +++ b/release/aconfig/cp2a/android.security/app_lock_core_flag_values.textproto
 @@ -0,0 +1,6 @@
@@ -151,5 +151,5 @@ index 00000000..925631c2
 +  permission: READ_ONLY
 +}
 -- 
-2.53.0
+2.43.0
 

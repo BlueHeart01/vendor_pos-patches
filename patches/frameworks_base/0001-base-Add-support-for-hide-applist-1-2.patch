@@ -1,32 +1,32 @@
-From e1877f12748b1b2a5b15ed6355d1023dbd8ccc7b Mon Sep 17 00:00:00 2001
+From a50981c57003471a340af70b930f322d93b52d5b Mon Sep 17 00:00:00 2001
 From: Oliver Scott <olivercscott@gmail.com>
 Date: Mon, 10 Apr 2023 12:35:40 -0400
-Subject: [PATCH 1/3] base: Add support for hide applist [1/2]
+Subject: [PATCH 1/4] base: Add support for hide applist [1/2]
 
-Author: Wang Han <wanghan1995315@gmail.com>
-Date:   Tue Aug 29 15:21:14 2023 +0000
+Ref:
+https://review.calyxos.org/c/CalyxOS/platform_frameworks_base/+/16571
+TheParasiteProject/frameworks_base@6c41a0f
+https://github.com/LineageOS/android_lineage-sdk/blob/lineage-16.0/sdk/src/java/org/lineageos/internal/applications/LongScreen.java
+yaap/frameworks_base@232260f
 
-Change-Id: I8caa9030f4ff44babda5a778d0e0d6849e1e4d1b
+Change-Id: If6c94fd345c488edab11927c4f567bc2171f69b2
 Signed-off-by: someone5678 <59456192+someone5678@users.noreply.github.com>
-Signed-off-by: Saikrishna1504 <saikrishna26918@gmail.com>
+Signed-off-by: HDzungx <hdzungx@gmail.com>
 ---
- core/java/android/provider/Settings.java      |   7 +
- .../util/custom/HideAppListUtils.java         | 115 ++++++++++++++
+ core/java/android/provider/Settings.java      |   7 ++
+ .../util/custom/HideAppListUtils.java         | 115 ++++++++++++++++++
  .../validators/SecureSettingsValidators.java  |   1 +
- .../android/server/HideAppListService.java    |  84 +++++++++++
- .../com/android/server/pm/ComputerEngine.java | 142 +++++++++++++++++-
- .../java/com/android/server/SystemServer.java |   2 +
- 6 files changed, 349 insertions(+), 2 deletions(-)
+ .../com/android/server/pm/ComputerEngine.java |  77 +++++++++++-
+ 4 files changed, 196 insertions(+), 4 deletions(-)
  create mode 100644 core/java/com/android/internal/util/custom/HideAppListUtils.java
- create mode 100644 services/core/java/com/android/server/HideAppListService.java
 
 diff --git a/core/java/android/provider/Settings.java b/core/java/android/provider/Settings.java
-index 8abd07a20ad2..aef02ad65356 100644
+index f64282ca923b9a1ff95717267af73c3e3c84439e..8682b6d706aab3f03f60b2aca1098d0ca87054f7 100644
 --- a/core/java/android/provider/Settings.java
 +++ b/core/java/android/provider/Settings.java
-@@ -14003,6 +14003,13 @@ public final class Settings {
-          */
-         public static final String NETWORK_TRAFFIC_UNITS = "network_traffic_units";
+@@ -13771,6 +13771,13 @@ public final class Settings {
+         @Readable
+         public static final String PI_PHOTOS_SPOOF = "pi_photos_spoof";
  
 +        /**
 +         * Control which apps to hide from other user apps.
@@ -40,7 +40,7 @@ index 8abd07a20ad2..aef02ad65356 100644
           * process when restoring historical backup datasets.
 diff --git a/core/java/com/android/internal/util/custom/HideAppListUtils.java b/core/java/com/android/internal/util/custom/HideAppListUtils.java
 new file mode 100644
-index 000000000000..dc9c2d22d76d
+index 0000000000000000000000000000000000000000..dc9c2d22d76db8f8ba4869b9011cb45605b50e72
 --- /dev/null
 +++ b/core/java/com/android/internal/util/custom/HideAppListUtils.java
 @@ -0,0 +1,115 @@
@@ -160,233 +160,50 @@ index 000000000000..dc9c2d22d76d
 +    }
 +}
 diff --git a/packages/SettingsProvider/src/android/provider/settings/validators/SecureSettingsValidators.java b/packages/SettingsProvider/src/android/provider/settings/validators/SecureSettingsValidators.java
-index 0bd297a34b8c..1d7e4248df8e 100644
+index f8c598e656500ad33e5acd58f7d50edb4fa2df1b..4a16422047bfd37d147070c407dd73a8effec8f8 100644
 --- a/packages/SettingsProvider/src/android/provider/settings/validators/SecureSettingsValidators.java
 +++ b/packages/SettingsProvider/src/android/provider/settings/validators/SecureSettingsValidators.java
-@@ -563,5 +563,6 @@ public class SecureSettingsValidators {
+@@ -600,5 +600,6 @@ public class SecureSettingsValidators {
+         VALIDATORS.put(Secure.DOZE_PICK_UP_GESTURE_AMBIENT, BOOLEAN_VALIDATOR);
          VALIDATORS.put(Secure.NETWORK_TRAFFIC_MODE, new InclusiveIntegerRangeValidator(0, 3));
          VALIDATORS.put(Secure.NETWORK_TRAFFIC_AUTOHIDE, BOOLEAN_VALIDATOR);
-         VALIDATORS.put(Secure.NETWORK_TRAFFIC_UNITS, new InclusiveIntegerRangeValidator(0, 4));
 +        VALIDATORS.put(Secure.HIDE_APPLIST, ANY_STRING_VALIDATOR);
      }
  }
-diff --git a/services/core/java/com/android/server/HideAppListService.java b/services/core/java/com/android/server/HideAppListService.java
-new file mode 100644
-index 000000000000..5253424858bc
---- /dev/null
-+++ b/services/core/java/com/android/server/HideAppListService.java
-@@ -0,0 +1,84 @@
-+/*
-+ * Copyright (C) 2025 the AxionAOSP Project
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.android.server;
-+
-+import android.content.BroadcastReceiver;
-+import android.content.ContentResolver;
-+import android.content.Context;
-+import android.content.Intent;
-+import android.content.IntentFilter;
-+import android.os.Handler;
-+import android.os.UserHandle;
-+import android.provider.Settings;
-+import android.util.Slog;
-+import com.android.server.SystemService;
-+
-+import java.util.Arrays;
-+import java.util.HashSet;
-+import java.util.Set;
-+
-+public class HideAppListService extends SystemService {
-+    private static final String TAG = "HideAppListService";
-+
-+    private final Context mContext;
-+    private final Handler mHandler = new Handler();
-+
-+    public HideAppListService(Context context) {
-+        super(context);
-+        mContext = context;
-+    }
-+
-+    @Override
-+    public void onStart() {
-+        Slog.i(TAG, "Starting HideAppListService");
-+    }
-+
-+    @Override
-+    public void onBootPhase(int phase) {
-+        if (phase == SystemService.PHASE_BOOT_COMPLETED) {
-+            IntentFilter filter = new IntentFilter();
-+            filter.addAction(Intent.ACTION_PACKAGE_FULLY_REMOVED);
-+            filter.addDataScheme("package");
-+            mContext.registerReceiver(new PackageUninstallReceiver(), filter);
-+        }
-+    }
-+
-+    private class PackageUninstallReceiver extends BroadcastReceiver {
-+        @Override
-+        public void onReceive(Context context, Intent intent) {
-+            String packageName = intent.getData().getSchemeSpecificPart();
-+            if (packageName != null) {
-+                Slog.i(TAG, "Package uninstalled: " + packageName);
-+                removeFromHideAppList(packageName);
-+            }
-+        }
-+    }
-+
-+    private void removeFromHideAppList(String packageName) {
-+        ContentResolver cr = mContext.getContentResolver();
-+        String apps = Settings.Secure.getString(cr, Settings.Secure.HIDE_APPLIST);
-+
-+        if (apps == null || apps.isEmpty() || apps.equals(",")) {
-+            return;
-+        }
-+
-+        Set<String> appSet = new HashSet<>(Arrays.asList(apps.split(",")));
-+        if (appSet.remove(packageName)) {
-+            Slog.i(TAG, "Removing package due to reason: UNINSTALLED: " + packageName);
-+            Settings.Secure.putString(cr, Settings.Secure.HIDE_APPLIST, String.join(",", appSet));
-+        }
-+    }
-+}
 diff --git a/services/core/java/com/android/server/pm/ComputerEngine.java b/services/core/java/com/android/server/pm/ComputerEngine.java
-index 4ce3cabdd972..76dfc005c214 100644
+index 653cab98e804f498a1c9f5aebfcb1b3c281f2fa1..b4b1524d212928c29b08a2469578e0ad9a49083e 100644
 --- a/services/core/java/com/android/server/pm/ComputerEngine.java
 +++ b/services/core/java/com/android/server/pm/ComputerEngine.java
-@@ -180,6 +180,8 @@ import java.util.Objects;
- import java.util.Set;
- import java.util.UUID;
+@@ -1548,15 +1548,21 @@ public class ComputerEngine implements Computer {
+             return null;
+         }
  
-+import com.android.internal.util.custom.HideAppListUtils;
-+
- /**
-  * This class contains the implementation of the Computer functions.  It
-  * is entirely self-contained - it has no implicit access to
-@@ -984,6 +986,10 @@ public class ComputerEngine implements Computer {
++        final PackageUserStateInternal state = ps.getUserStateOrDefault(userId);
+         final boolean shouldFixSystemAppInstalledInUserBehavior =
+                 shouldFixSystemAppInstalledInUserBehavior(ps, flags, callingUid);
  
-     public final ApplicationInfo getApplicationInfo(String packageName,
-             @PackageManager.ApplicationInfoFlagsBits long flags, int userId) {
-+        if (canHideApp(Binder.getCallingUid(), packageName) &&
-+            HideAppListUtils.shouldHideAppList(mContext, packageName)) {
-+            return null;
-+        }
-         return getApplicationInfoInternal(packageName, flags, Binder.getCallingUid(), userId);
-     }
+-        if (!shouldFixSystemAppInstalledInUserBehavior
+-                && (flags & MATCH_UNINSTALLED_PACKAGES) != 0 && ps.isSystem()) {
+-            flags |= MATCH_ANY_USER;
++        if ((flags & MATCH_UNINSTALLED_PACKAGES) != 0) {
++            final SettingBase callingSetting =
++                    mSettings.getSettingBase(UserHandle.getAppId(callingUid));
++            if (state.isHidden() && callingSetting != null && (callingSetting.getFlags() &
++                    ApplicationInfo.FLAG_SYSTEM) != ApplicationInfo.FLAG_SYSTEM) {
++                return null;
++            } else if (!shouldFixSystemAppInstalledInUserBehavior && ps.isSystem()) {
++                flags |= MATCH_ANY_USER;
++            }
+         }
  
-@@ -997,6 +1003,10 @@ public class ComputerEngine implements Computer {
-             @PackageManager.ApplicationInfoFlagsBits long flags,
-             int filterCallingUid, int userId) {
-         if (!mUserManager.exists(userId)) return null;
-+        if (canHideApp(Binder.getCallingUid(), packageName) &&
-+            HideAppListUtils.shouldHideAppList(mContext, packageName)) {
-+            return null;
-+        }
-         flags = updateFlagsForApplication(flags, userId);
- 
-         if (!isRecentsAccessingChildProfiles(Binder.getCallingUid(), userId)) {
-@@ -1008,6 +1018,65 @@ public class ComputerEngine implements Computer {
-         return getApplicationInfoInternalBody(packageName, flags, filterCallingUid, userId);
-     }
- 
-+
-+    private boolean canHideApp(int callingUid, String packageName) {
-+        if (!isBootCompleted() || mContext == null || mContext.getPackageManager() == null) {
-+            return false;
-+        }
-+
-+        String callingPackage = mContext.getPackageManager().getNameForUid(callingUid);
-+
-+        if (callingPackage == null || TextUtils.isEmpty(callingPackage)) {
-+            return false;
-+        }
-+
-+        // app can be always hidden if calling package is play store
-+        boolean isFinsky = callingPackage.contains("com.android.vending");
-+
-+        if (isFinsky) return true;
-+
-+        if (packageName == null || TextUtils.isEmpty(packageName)) {
-+            return false;
-+        }
-+
-+        // the calling package is itself, no need to hide
-+        if (callingPackage.contains(packageName)) return false;
-+
-+        // we only want to hide these apps from playstore
-+        // to avoid these apps from being updated, so abort if
-+        // calling package is not finsky
-+        if (packageName.contains("youtube")
-+            || packageName.contains("microg")
-+            || packageName.contains("revanced")
-+            || packageName.contains("gms")) {
-+            return false;
-+        }
-+
-+        // this is for banking apps, but we need to make sure first that
-+        // we arent hiding app infos from sandbox/system processes
-+        return !isCallerSystem(callingUid)
-+            && !Process.isIsolated(callingUid)
-+            && !Process.isSdkSandboxUid(callingUid);
-+    }
-+
-+    public PackageInfoList recreatePackageList(
-+            int callingUid, Context context, int userId, PackageInfoList list) {
-+        List<PackageInfo> appList = new ArrayList<>(list.getList());
-+        if (!canHideApp(callingUid, null)) return new PackageInfoList(appList);
-+        Set<String> hiddenApps = HideAppListUtils.getApps(context);
-+        appList.removeIf(info -> hiddenApps.contains(info.packageName));
-+        return new PackageInfoList(appList);
-+    }
-+
-+    public List<ApplicationInfo> recreateApplicationList(
-+            int callingUid, Context context, int userId, List<ApplicationInfo> list) {
-+        List<ApplicationInfo> appList = new ArrayList<>(list);
-+        if (!canHideApp(callingUid, null)) return appList;
-+        Set<String> hiddenApps = HideAppListUtils.getApps(context);
-+        appList.removeIf(info -> hiddenApps.contains(info.packageName));
-+        return appList;
-+    }
-+
-     protected ApplicationInfo getApplicationInfoInternalBody(String packageName,
-             @PackageManager.ApplicationInfoFlagsBits long flags,
-             int filterCallingUid, int userId) {
-@@ -1587,6 +1656,10 @@ public class ComputerEngine implements Computer {
- 
-     public final PackageInfo getPackageInfo(String packageName,
-             @PackageManager.PackageInfoFlagsBits long flags, int userId) {
-+        if (canHideApp(Binder.getCallingUid(), packageName) &&
-+            HideAppListUtils.shouldHideAppList(mContext, packageName)) {
-+            return null;
-+        }
-         return getPackageInfoInternal(packageName, PackageManager.VERSION_CODE_HIGHEST,
-                 flags, Binder.getCallingUid(), userId);
-     }
-@@ -1713,7 +1786,8 @@ public class ComputerEngine implements Computer {
-         Slog.i(TAG, "getInstalledPackages: callingUid=" + callingUid + " flags=" + flags
-                + " updatedFlags=" + updatedFlags + " userId=" + userId);
- 
--        return getInstalledPackagesBody(updatedFlags, userId, callingUid);
-+        return recreatePackageList(callingUid, mContext,
-+                        userId, getInstalledPackagesBody(updatedFlags, userId, callingUid));
-     }
- 
-     private PackageInfoList getInstalledPackagesBody(long flags, int userId, int callingUid) {
-@@ -2538,6 +2612,67 @@ public class ComputerEngine implements Computer {
+-        final PackageUserStateInternal state = ps.getUserStateOrDefault(userId);
+         AndroidPackage p = ps.getPkg();
+         if (p != null) {
+             // Compute GIDs only if requested
+@@ -2687,6 +2693,66 @@ public class ComputerEngine implements Computer {
          }
      }
  
-+
 +    private static boolean isBootCompleted() {
 +        return android.os.SystemProperties.getBoolean("sys.boot_completed", false);
 +    }
@@ -439,7 +256,7 @@ index 4ce3cabdd972..76dfc005c214 100644
 +            return true;
 +        }
 +        // if the target is included in Settings.Secure.HIDE_APPLIST, do filter
-+        if (canHideApp(Binder.getCallingUid(), packageName) && HideAppListUtils.shouldHideAppList(
++        if (com.android.internal.util.custom.HideAppListUtils.shouldHideAppList(
 +                mContext, packageName)) {
 +            return true;
 +        }
@@ -450,7 +267,7 @@ index 4ce3cabdd972..76dfc005c214 100644
      /**
       * Returns whether or not access to the application should be filtered.
       * <p>
-@@ -2565,6 +2700,9 @@ public class ComputerEngine implements Computer {
+@@ -2714,6 +2780,9 @@ public class ComputerEngine implements Computer {
          final boolean callerIsInstantApp = instantAppPkgName != null;
          final boolean packageArchivedForUser = ps != null && PackageArchiver.isArchived(
                  ps.getUserStateOrDefault(userId));
@@ -460,25 +277,6 @@ index 4ce3cabdd972..76dfc005c214 100644
          // Don't treat hiddenUntilInstalled as an uninstalled state, phone app needs to access
          // these hidden application details to customize carrier apps. Also, allowing the system
          // caller accessing to application across users.
-@@ -4763,7 +4901,7 @@ public class ComputerEngine implements Computer {
-             }
-         }
- 
--        return list;
-+        return recreateApplicationList(callingUid, mContext, userId, list);
-     }
- 
-     @Nullable
-diff --git a/services/java/com/android/server/SystemServer.java b/services/java/com/android/server/SystemServer.java
-index 99aa6afc402d..271dc0a90e84 100644
---- a/services/java/com/android/server/SystemServer.java
-+++ b/services/java/com/android/server/SystemServer.java
-@@ -2921,6 +2921,8 @@ public final class SystemServer implements Dumpable {
-             t.traceBegin("AttestationService");
-             mSystemServiceManager.startService(AttestationService.class);
-             t.traceEnd();
-+
-+            mSystemServiceManager.startService(HideAppListService.class);
-         }
- 
-         t.traceBegin("StartMediaProjectionManager");
+-- 
+2.43.0
+

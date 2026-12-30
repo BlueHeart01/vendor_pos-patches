@@ -1,7 +1,7 @@
-From f930b4f6494ffdbdec71e2e35791b2ab88fd2459 Mon Sep 17 00:00:00 2001
+From 7e0f62214e46b7b64fb3f9f1df30fcb797678999 Mon Sep 17 00:00:00 2001
 From: someone5678 <someone5678@users.noreply.github.com>
 Date: Tue, 21 May 2024 09:55:51 -0400
-Subject: [PATCH 2/3] base: Allow to hide screen capture status from apps [1/2]
+Subject: [PATCH 2/4] base: Allow to hide screen capture status from apps [1/2]
 
 * Allow to hide screen capture detection from privacy invasive apps
 * This feature will be extended to screenrecord
@@ -15,10 +15,10 @@ Signed-off-by: someone5678 <someone5678@users.noreply.github.com>
  2 files changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/core/java/android/provider/Settings.java b/core/java/android/provider/Settings.java
-index aef02ad65356..b5a4d706ea75 100644
+index 8682b6d706aab3f03f60b2aca1098d0ca87054f7..bb64453f113eb7fd8a350cb7e03bc46d119a2f1c 100644
 --- a/core/java/android/provider/Settings.java
 +++ b/core/java/android/provider/Settings.java
-@@ -21094,6 +21094,12 @@ public final class Settings {
+@@ -20923,6 +20923,12 @@ public final class Settings {
          @Readable
          public static final String WINDOW_IGNORE_SECURE = "window_ignore_secure";
  
@@ -32,10 +32,10 @@ index aef02ad65356..b5a4d706ea75 100644
           * Setting indicating whether Low Power Standby is enabled, if supported.
           *
 diff --git a/services/core/java/com/android/server/wm/WindowManagerService.java b/services/core/java/com/android/server/wm/WindowManagerService.java
-index 700c1d1cca1f..f0ad9d34e7fb 100644
+index 2087a6998b5fcaeb4b69ef832780cd9768d3a205..23e7ee8f5dbab484ce30907ac0462dd7b2e7db3d 100644
 --- a/services/core/java/com/android/server/wm/WindowManagerService.java
 +++ b/services/core/java/com/android/server/wm/WindowManagerService.java
-@@ -11161,7 +11161,6 @@ public class WindowManagerService extends IWindowManager.Stub
+@@ -11756,7 +11756,6 @@ public class WindowManagerService extends IWindowManager.Stub
          mSurfaceSyncGroupController.markSyncGroupReady(syncGroupToken);
      }
  
@@ -43,7 +43,7 @@ index 700c1d1cca1f..f0ad9d34e7fb 100644
      /**
       * Must be called when a screenshot is taken via hardware chord.
       *
-@@ -11175,7 +11174,9 @@ public class WindowManagerService extends IWindowManager.Stub
+@@ -11770,7 +11769,9 @@ public class WindowManagerService extends IWindowManager.Stub
                  "notifyScreenshotListeners()")) {
              throw new SecurityException("Requires STATUS_BAR_SERVICE permission");
          }
@@ -53,7 +53,7 @@ index 700c1d1cca1f..f0ad9d34e7fb 100644
              final DisplayContent displayContent = mRoot.getDisplayContent(displayId);
              if (displayContent == null) {
                  return new ArrayList<>();
-@@ -11458,6 +11459,10 @@ public class WindowManagerService extends IWindowManager.Stub
+@@ -12045,6 +12046,10 @@ public class WindowManagerService extends IWindowManager.Stub
      @EnforcePermission(android.Manifest.permission.DETECT_SCREEN_RECORDING)
      @Override
      public boolean registerScreenRecordingCallback(IScreenRecordingCallback callback) {
@@ -64,7 +64,7 @@ index 700c1d1cca1f..f0ad9d34e7fb 100644
          registerScreenRecordingCallback_enforcePermission();
          return mScreenRecordingCallbackController.register(callback);
      }
-@@ -11470,6 +11475,10 @@ public class WindowManagerService extends IWindowManager.Stub
+@@ -12057,6 +12062,10 @@ public class WindowManagerService extends IWindowManager.Stub
      }
  
      void onProcessActivityVisibilityChanged(int uid, boolean visible) {
@@ -75,7 +75,7 @@ index 700c1d1cca1f..f0ad9d34e7fb 100644
          mScreenRecordingCallbackController.onProcessActivityVisibilityChanged(uid, visible);
      }
  
-@@ -11598,4 +11607,8 @@ public class WindowManagerService extends IWindowManager.Stub
+@@ -12184,4 +12193,8 @@ public class WindowManagerService extends IWindowManager.Stub
              }
          }
      }
@@ -84,3 +84,6 @@ index 700c1d1cca1f..f0ad9d34e7fb 100644
 +                Settings.Global.HIDE_SCREEN_CAPTURE_STATUS, 0) != 0;
 +    }
  }
+-- 
+2.43.0
+

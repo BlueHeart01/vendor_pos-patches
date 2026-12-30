@@ -1,0 +1,89 @@
+From 2f698255489e0e136532338079f38d7b0b124b84 Mon Sep 17 00:00:00 2001
+From: pos <pos@local>
+Date: Sun, 27 Dec 2026 02:57:08 +0000
+Subject: [PATCH 2/2] vendor: Move App Lock flags to cp4a
+
+---
+ .../aconfig/{cp2a => cp4a}/android.appwidget.flags/Android.bp   | 2 +-
+ .../app_lock_widget_removal_flag_values.textproto               | 0
+ release/aconfig/{cp2a => cp4a}/android.content.pm/Android.bp    | 2 +-
+ .../app_lock_shortcut_removal_flag_values.textproto             | 0
+ release/aconfig/{cp2a => cp4a}/android.security/Android.bp      | 2 +-
+ .../android.security/app_lock_apis_flag_values.textproto        | 0
+ .../android.security/app_lock_core_flag_values.textproto        | 0
+ 7 files changed, 3 insertions(+), 3 deletions(-)
+ rename release/aconfig/{cp2a => cp4a}/android.appwidget.flags/Android.bp (91%)
+ rename release/aconfig/{cp2a => cp4a}/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto (100%)
+ rename release/aconfig/{cp2a => cp4a}/android.content.pm/Android.bp (91%)
+ rename release/aconfig/{cp2a => cp4a}/android.content.pm/app_lock_shortcut_removal_flag_values.textproto (100%)
+ rename release/aconfig/{cp2a => cp4a}/android.security/Android.bp (91%)
+ rename release/aconfig/{cp2a => cp4a}/android.security/app_lock_apis_flag_values.textproto (100%)
+ rename release/aconfig/{cp2a => cp4a}/android.security/app_lock_core_flag_values.textproto (100%)
+
+diff --git a/release/aconfig/cp2a/android.appwidget.flags/Android.bp b/release/aconfig/cp4a/android.appwidget.flags/Android.bp
+similarity index 91%
+rename from release/aconfig/cp2a/android.appwidget.flags/Android.bp
+rename to release/aconfig/cp4a/android.appwidget.flags/Android.bp
+index 0f584b10d7dcbd85cd502d26247016da8777b578..adb93bd8899204a5a2c130caf56ea00194371cc3 100644
+--- a/release/aconfig/cp2a/android.appwidget.flags/Android.bp
++++ b/release/aconfig/cp4a/android.appwidget.flags/Android.bp
+@@ -13,7 +13,7 @@
+ // limitations under the License.
+ 
+ aconfig_values {
+-    name: "aconfig-values-lineage-cp2a-android.appwidget.flags-all",
++    name: "aconfig-values-lineage-cp4a-android.appwidget.flags-all",
+     package: "android.appwidget.flags",
+     srcs: [
+         "*_flag_values.textproto",
+diff --git a/release/aconfig/cp2a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto b/release/aconfig/cp4a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto
+similarity index 100%
+rename from release/aconfig/cp2a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto
+rename to release/aconfig/cp4a/android.appwidget.flags/app_lock_widget_removal_flag_values.textproto
+diff --git a/release/aconfig/cp2a/android.content.pm/Android.bp b/release/aconfig/cp4a/android.content.pm/Android.bp
+similarity index 91%
+rename from release/aconfig/cp2a/android.content.pm/Android.bp
+rename to release/aconfig/cp4a/android.content.pm/Android.bp
+index fefd284c4316363bfca78da51b0c527d6faff431..b35dc2b848ac521a855a9349799acfe0a3cbb61e 100644
+--- a/release/aconfig/cp2a/android.content.pm/Android.bp
++++ b/release/aconfig/cp4a/android.content.pm/Android.bp
+@@ -13,7 +13,7 @@
+ // limitations under the License.
+ 
+ aconfig_values {
+-    name: "aconfig-values-lineage-cp2a-android.content.pm-all",
++    name: "aconfig-values-lineage-cp4a-android.content.pm-all",
+     package: "android.content.pm",
+     srcs: [
+         "*_flag_values.textproto",
+diff --git a/release/aconfig/cp2a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto b/release/aconfig/cp4a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto
+similarity index 100%
+rename from release/aconfig/cp2a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto
+rename to release/aconfig/cp4a/android.content.pm/app_lock_shortcut_removal_flag_values.textproto
+diff --git a/release/aconfig/cp2a/android.security/Android.bp b/release/aconfig/cp4a/android.security/Android.bp
+similarity index 91%
+rename from release/aconfig/cp2a/android.security/Android.bp
+rename to release/aconfig/cp4a/android.security/Android.bp
+index 79e9994fa37932a4934c3c92db03788d7ae09a1b..9ffa42d5ee1618c8a4160ff026e10f638f2d586d 100644
+--- a/release/aconfig/cp2a/android.security/Android.bp
++++ b/release/aconfig/cp4a/android.security/Android.bp
+@@ -13,7 +13,7 @@
+ // limitations under the License.
+ 
+ aconfig_values {
+-    name: "aconfig-values-lineage-cp2a-android.security-all",
++    name: "aconfig-values-lineage-cp4a-android.security-all",
+     package: "android.security",
+     srcs: [
+         "*_flag_values.textproto",
+diff --git a/release/aconfig/cp2a/android.security/app_lock_apis_flag_values.textproto b/release/aconfig/cp4a/android.security/app_lock_apis_flag_values.textproto
+similarity index 100%
+rename from release/aconfig/cp2a/android.security/app_lock_apis_flag_values.textproto
+rename to release/aconfig/cp4a/android.security/app_lock_apis_flag_values.textproto
+diff --git a/release/aconfig/cp2a/android.security/app_lock_core_flag_values.textproto b/release/aconfig/cp4a/android.security/app_lock_core_flag_values.textproto
+similarity index 100%
+rename from release/aconfig/cp2a/android.security/app_lock_core_flag_values.textproto
+rename to release/aconfig/cp4a/android.security/app_lock_core_flag_values.textproto
+-- 
+2.43.0
+

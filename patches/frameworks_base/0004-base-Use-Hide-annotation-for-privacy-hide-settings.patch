@@ -1,0 +1,44 @@
+From 6214dc57e36c97e016b4b4729899fcdbd83e7d30 Mon Sep 17 00:00:00 2001
+From: pos <pos@local>
+Date: Sun, 27 Dec 2026 02:56:45 +0000
+Subject: [PATCH 4/4] base: Use @Hide annotation for privacy hide settings
+
+---
+ core/java/android/provider/Settings.java | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/core/java/android/provider/Settings.java b/core/java/android/provider/Settings.java
+index 804d6ad78f719a3da49e2bf1030420315c77fd5d..624662ab5a15cdcc326dff65f48c2d09a3b5cedc 100644
+--- a/core/java/android/provider/Settings.java
++++ b/core/java/android/provider/Settings.java
+@@ -13814,15 +13814,15 @@ public final class Settings {
+ 
+         /**
+          * Control which apps to hide from other user apps.
+-         * @hide
+          */
++        @Hide
+         @Readable
+         public static final String HIDE_APPLIST = "hide_applist";
+ 
+         /**
+          * Control whether to hide ADB and Developer settings enable status.
+-         * @hide
+          */
++        @Hide
+         @Readable
+         public static final String HIDE_DEVELOPER_STATUS = "hide_developer_status";
+ 
+@@ -20985,8 +20985,8 @@ public final class Settings {
+ 
+         /**
+          * Control whether to hide screen capture status from apps.
+-         * @hide
+          */
++        @Hide
+         public static final String HIDE_SCREEN_CAPTURE_STATUS = "hide_screen_capture_status";
+         
+         /**
+-- 
+2.43.0
+
