@@ -21,7 +21,7 @@ diff --git a/AndroidManifest.xml b/AndroidManifest.xml
 index bd1971a..e04812d 100644
 --- a/AndroidManifest.xml
 +++ b/AndroidManifest.xml
-@@ -31,6 +31,7 @@
+@@ -29,6 +29,7 @@
      <uses-permission android:name="android.permission.ACCESS_PRIVATE_COMPUTE_AUDIT_DATA" />
      <uses-permission android:name="android.permission.MODIFY_PRIVATE_COMPUTE_AUDIT_STATE" />
      <uses-permission android:name="android.permission.DEVICE_POWER" />

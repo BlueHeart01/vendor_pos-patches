@@ -52,11 +52,6 @@ apply_patches() {
             fi
         done
         
-        # Clean up empty cp2a dirs left behind after moving flags to cp4a
-        if [[ "$project_path" == "vendor/lineage" && -d "release/aconfig/cp2a" ]]; then
-            find release/aconfig/cp2a -depth -type d -empty -delete
-        fi
-
         popd >/dev/null
         
         # Track successfully patched directories
