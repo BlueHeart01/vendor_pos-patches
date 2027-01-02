@@ -1,4 +1,4 @@
-From 27eaccc4b7ff741ee22953aca99a2131c9c7f08b Mon Sep 17 00:00:00 2001
+From a0d20790e34eddf18e4c752d412e1be159832782 Mon Sep 17 00:00:00 2001
 From: suvojeet-sengupta <suvojitsengupta21@gmail.com>
 Date: Fri, 27 Nov 2026 17:26:44 +0000
 Subject: [PATCH] Settings: Add smart charging and force fast charging switches
@@ -23,12 +23,12 @@ Change-Id: I0fc50f83649eb63eec59c31d61c683b186754dd3
  create mode 100644 src/com/android/settings/fuelgauge/SmartChargingPreferenceController.java
 
 diff --git a/res/values/custom_strings.xml b/res/values/custom_strings.xml
-index ab96710..57db04d 100644
+index 18e084b..898d083 100644
 --- a/res/values/custom_strings.xml
 +++ b/res/values/custom_strings.xml
-@@ -510,6 +510,12 @@
-     <string name="low_power_standby_title">Low power standby</string>
-     <string name="low_power_standby_summary">While the phone is idle, stop background apps from holding it awake or using the network. Messages pushed through Google Play services still arrive.</string>
+@@ -506,6 +506,12 @@
+     <string name="navbar_ime_space_title">Keyboard navigation bar</string>
+     <string name="navbar_ime_space_summary">Show the back and keyboard switch buttons below the keyboard. Turn off to remove that space.</string>
  
 +    <!-- Battery: charging modes -->
 +    <string name="smart_charging_title">Smart charging</string>
@@ -40,10 +40,10 @@ index ab96710..57db04d 100644
      <string name="network_traffic_title">Network traffic indicator</string>
      <string name="network_traffic_state_summary">Show network speed in the status bar</string>
 diff --git a/res/xml/power_usage_summary.xml b/res/xml/power_usage_summary.xml
-index 2cff972..d93ae07 100644
+index e9f9678..3afe9a3 100644
 --- a/res/xml/power_usage_summary.xml
 +++ b/res/xml/power_usage_summary.xml
-@@ -88,6 +88,19 @@
+@@ -82,6 +82,19 @@
              android:summary="%s"
              android:title="@*android:string/charging_speed"
              settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController" />
